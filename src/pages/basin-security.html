@@ -22,7 +22,7 @@
       "name": "How Basin looks after your figures",
       "url": "https://www.fullclearsolutions.com/basin-security",
       "description": "How Basin handles sign-in, roles, workspace separation, the audit trail, encryption, backups, AI and deletion, and what it does not have yet.",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-26",
       "about": { "@type": "SoftwareApplication", "name": "Basin", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://basin.finance" },
       "publisher": { "@type": "Organization", "name": "Full Clear", "legalName": "Full Clear Solutions", "url": "https://www.fullclearsolutions.com" }
     }
@@ -38,7 +38,7 @@
       <p class="practice">Basin security</p>
       <h1>How Basin looks after <em class="total">your figures.</em></h1>
       <div class="basin-pitch !mb-0">
-        <p class="deck">For the people who have to say yes: your IT team, your auditor and your CFO. We checked each statement about Basin against its source code on December 23, 2026. What it does not have yet is on this page too.</p>
+        <p class="deck">For the people who have to say yes: your IT team, your auditor and your CFO. We checked each statement about Basin against its source code on December 26, 2026. What it does not have yet is on this page too.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/contact?type=basin#form">Book an assessment</a>
           <a href="#not-yet">See what is missing <span aria-hidden="true">&darr;</span></a>
@@ -103,7 +103,7 @@
       <p class="sheet-label">Roles</p>
       <div>
         <h2 class="mb-4 max-w-[24ch]">The person who runs the close does not sign it off.</h2>
-        <p class="mb-9 max-w-[60ch] text-ink-soft">There are five fixed roles. The server checks the role again on every change, not only when a screen opens.</p>
+        <p class="mb-9 max-w-[60ch] text-ink-soft">There are five built-in roles, and an Admin can also create custom roles scoped to specific permissions and entities. The server checks the role again on every change, not only when a screen opens.</p>
         <div class="ledger">
           <div class="ledger-head"><span class="ledger-title">Who can do what</span><span class="ledger-tag-neutral">5 roles</span></div>
           <table class="ledger-stack">
@@ -130,11 +130,11 @@
       </div>
       <div class="grid gap-6 text-ondark-muted">
         <p><b class="font-semibold text-ondark">Sign-off locks the month.</b> It needs every close task done and no journal left in draft. After that, Basin refuses new trial balances, journals and rates for the month, and keeps the consolidated figures as they were signed off.</p>
-        <p><b class="font-semibold text-ondark">Rules need two people.</b> Whoever wrote, changed or submitted a consolidation rule cannot approve it or retire it.</p>
+        <p><b class="font-semibold text-ondark">Rules and lookup tables need two people.</b> Whoever wrote, changed or submitted a consolidation rule or consolidation lookup table cannot approve it or retire it.</p>
         <p><b class="font-semibold text-ondark">Rules in Python run sealed off.</b> A rule can read your group&rsquo;s balances and rates. It cannot reach files, the internet, our settings or another workspace, and Basin stops it if it runs too long. Basin checks every entry it asks for, and what the approver sees comes from running the rule exactly as it will run for real.</p>
         <p><b class="font-semibold text-ondark">Reopening leaves a mark.</b> Only an Admin can reopen a month, and later months have to be reopened first. The trail shows who signed off and who reopened.</p>
         <p><b class="font-semibold text-ondark">The audit trail covers people as well as figures.</b> It records loads, journals, rates, account changes and sign-offs, and also sign-ins, role changes, settings and exports.</p>
-        <p><b class="font-semibold text-ondark">Nothing in Basin edits or deletes an entry.</b> That is a rule in our code. It is not a separate lock in the database, and the trail is not signed or copied to another system.</p>
+        <p><b class="font-semibold text-ondark">Nothing in Basin edits or deletes an entry.</b> The database role the application runs as holds only SELECT and INSERT rights on the audit trail, so Postgres itself refuses updates and deletes from the app. The trail is not cryptographically signed or copied to another system.</p>
       </div>
     </div>
   </section>
@@ -146,10 +146,10 @@
       <div>
         <h2 class="mb-9 max-w-[24ch]">Where your figures live, and who else is involved.</h2>
         <dl class="close-index mb-11">
-          <div><dt>Separate workspaces</dt><dd>Each company has its own. Workspaces share one database, and Basin limits every read and write to yours. You do not get a database of your own.</dd></div>
+          <div><dt>Separate workspaces</dt><dd>Each company has its own. Workspaces share one database, and Postgres row-level security enforces workspace isolation on every tenant table: every database transaction runs as a restricted role bound to one workspace. You do not get a database of your own.</dd></div>
           <div><dt>Our own access</dt><dd>Our screen for creating workspaces does not show what is in them. We do run the database, so we could reach your data there, and Basin has no log of that for you to read.</dd></div>
           <div><dt>In transit</dt><dd>Basin is served over HTTPS only. Vercel <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://vercel.com/docs/cdn-security/encryption" target="_blank" rel="noopener noreferrer">documents TLS 1.2 and 1.3</a>, and Neon <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://neon.com/docs/connect/connect-securely" target="_blank" rel="noopener noreferrer">rejects database connections without TLS</a>.</dd></div>
-          <div><dt>At rest</dt><dd>Neon <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://neon.com/docs/security/compliance" target="_blank" rel="noopener noreferrer">documents AES-256</a> for stored data, and so does <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://vercel.com/docs/security/compliance" target="_blank" rel="noopener noreferrer">Vercel</a>. Basin adds none of its own on top. That includes the password inside a data connection you save, so give Basin an account that can only read.</dd></div>
+          <div><dt>At rest</dt><dd>Neon <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://neon.com/docs/security/compliance" target="_blank" rel="noopener noreferrer">documents AES-256</a> for stored data, and so does <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://vercel.com/docs/security/compliance" target="_blank" rel="noopener noreferrer">Vercel</a>. On top of that, Basin encrypts saved data connection credentials (passwords, access tokens and private keys) and two-step authenticator keys at the application layer with AES-256-GCM, bound to the workspace or user before writing to Postgres. Even so, give Basin an account that can only read.</dd></div>
           <div><dt>Backups</dt><dd>Neon can restore a database to an earlier moment. How far back <a class="text-burgundy underline underline-offset-2 hover:text-burgundy-deep" href="https://neon.com/docs/postgres/backup-restore/history-window" target="_blank" rel="noopener noreferrer">depends on the plan</a>, from hours to 30 days. Ask us for the current window before you load real figures.</dd></div>
           <div><dt>Your own copy</dt><dd>Basin makes no second backup outside Neon. Keep the trial balances you load, or download the workspace each month.</dd></div>
         </dl>
