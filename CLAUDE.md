@@ -53,7 +53,7 @@
 
 ## Git
 - Default branch: `master`
-- Remote: `https://github.com/Kiddeke/website-design.git`
+- Remote: `https://github.com/Kiddeke/fullclear-site.git`
 
 ## Conventions
 - Tailwind utilities for layout/spacing; the component classes above for repeated brand patterns
