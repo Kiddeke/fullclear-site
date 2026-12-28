@@ -30,6 +30,7 @@ function getNavTarget(fileName) {
   const map = {
     'consulting.html': '/consulting',
     'onestream.html': '/onestream',
+    'dashboards.html': '/dashboards',
     'ai.html': '/ai',
     'basin.html': '/basin',
     'about.html': '/about',
